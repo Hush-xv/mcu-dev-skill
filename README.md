@@ -88,7 +88,7 @@ docs/
 
 ## ✅ 行为验收
 
-20 个固定验收样例（A1~A20）覆盖全部任务模式与识别边界——模糊症状、只评审、小改动免阶段产出、缺手册、缺烧录器、Keil/ESP-IDF/Zephyr/PIO 识别、烧录确认边界、C 质量评审路由。详见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
+21 个固定验收样例（A1~A21）覆盖全部任务模式与识别边界——模糊症状、只评审、小改动免阶段产出、查表修法先取证、缺手册、缺烧录器、Keil/ESP-IDF/Zephyr/PIO 识别、烧录确认边界、C 质量评审路由。详见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
 
 ## 🛠️ 仓库维护校验
 
