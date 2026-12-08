@@ -49,7 +49,7 @@
 | `embedded-workflow` | 主工作流：任务模式路由、五阶段流水线、`docs/` 手册目录约定、工具链矩阵、三道构建门禁 |
 | `review-embedded-c` | 架构无关的嵌入式 C 质量检查：边界、整数、生命周期、错误处理、并发与工具证据 |
 | `review-arm-cortex-m` | ARM 评审清单 + 症状→常见原因→验证与修法表（STM32/GD32/nRF/RP2040） |
-| `review-riscv` | RISC-V 评审清单 + 症状表（CH32V003/V203/V307、GD32V、ESP32-C 系） |
+| `review-riscv` | RISC-V 评审清单 + 症状表（CH32V003/V203/V307、GD32V、ESP32-C 系及通用 RV32 裸机） |
 | `review-mcs51` | 8051 评审清单 + 症状表（STC8H/STC15/STC89/N76E003 等，复位默认按子系列区分） |
 | `board-profile` | 板级档案：为自己的板子沉淀事实表、防错规则、排障表、烧录恢复梯 |
 
@@ -65,7 +65,7 @@
 
 ## 覆盖范围与兼容性
 
-- **架构覆盖**：ARM Cortex-M（STM32/GD32/nRF/RP2040 等）、部分 RISC-V（WCH CH32V、ESP32-C 系）、8051（STC/N76/AT89）。AVR/MSP430/PIC/STM8 等平台可使用通用流程 + `review-embedded-c`，但无专项评审清单。
+- **架构覆盖**：ARM Cortex-M（STM32/GD32/nRF/RP2040 等）、RISC-V（WCH CH32V、GD32V、ESP32-C 系及通用 RV32 裸机）、8051（STC/N76/AT89）。AVR/MSP430/PIC/STM8 等平台可使用通用流程 + `review-embedded-c`，但无专项评审清单。
 - **客户端兼容**：ZCode 桌面端（本地目录市场源与 GitHub 市场源）。插件全部为 Markdown/JSON，无运行时依赖，插件运行本身不需要 Node/Python。
 - **安装验证状态**：**尚未在任何环境完成实际安装验证**；本地目录源与 GitHub 源的完整安装流程均待实测（欢迎反馈）。行为验收样例见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
 
@@ -88,7 +88,7 @@ docs/
 
 ## ✅ 行为验收
 
-21 个固定验收样例（A1~A21）覆盖全部任务模式与识别边界——模糊症状、只评审、小改动免阶段产出、查表修法先取证、缺手册、缺烧录器、Keil/ESP-IDF/Zephyr/PIO 识别、烧录确认边界、C 质量评审路由。详见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
+23 个固定验收样例（A1~A23）覆盖全部任务模式与识别边界——模糊症状、只评审、小改动免阶段产出、查表修法先取证、症状分流与反汇编实证、缺手册两档降级、缺烧录器、Keil/ESP-IDF/Zephyr/PIO 识别、烧录确认边界、C 质量评审路由。详见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
 
 ## 🛠️ 仓库维护校验
 
