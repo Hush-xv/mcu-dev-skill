@@ -16,6 +16,7 @@ PLUGIN_MANIFEST = PLUGIN_DIR / ".zcode-plugin" / "plugin.json"
 MARKETPLACE = ROOT / "marketplace.json"
 README = ROOT / "README.md"
 ACCEPTANCE = ROOT / "docs" / "acceptance-examples.md"
+ROUTING = ROOT / "docs" / "routing-tests.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 
@@ -66,6 +67,24 @@ def validate_local_markdown_links(path: Path, errors: list[str]) -> None:
         resolved = (path.parent / local).resolve()
         if not resolved.exists():
             fail(errors, f"{path.relative_to(ROOT)}: broken local link '{target}'")
+
+
+def count_routing_entries(body: str, label: str) -> int:
+    lines = body.splitlines()
+    try:
+        start = next(i for i, line in enumerate(lines) if line.strip() == f"{label}：")
+    except StopIteration:
+        return -1
+    count = 0
+    for line in lines[start + 1:]:
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if re.match(r"^\d+\.\s+\S", stripped):
+            count += 1
+            continue
+        break
+    return count
 
 
 def main() -> int:
@@ -137,6 +156,33 @@ def main() -> int:
         count = re.search(r"(\d+)\s*个固定验收样例", readme)
         if count and int(count.group(1)) != len(ids):
             fail(errors, f"README states {count.group(1)} acceptance examples, found {len(ids)}")
+
+    try:
+        routing = ROUTING.read_text(encoding="utf-8")
+        sections: dict[str, list[str]] = {}
+        current: str | None = None
+        for line in routing.splitlines():
+            if line.startswith("## "):
+                current = line[3:].strip()
+                sections[current] = []
+            elif current is not None:
+                sections[current].append(line)
+        missing = skill_names - set(sections)
+        stale = set(sections) - skill_names
+        if missing:
+            fail(errors, f"routing tests missing sections: {sorted(missing)}")
+        if stale:
+            fail(errors, f"routing tests have unknown sections: {sorted(stale)}")
+        for name in sorted(skill_names & set(sections)):
+            body = "\n".join(sections[name])
+            for label in ("应触发", "不应触发"):
+                entries = count_routing_entries(body, label)
+                if entries < 0:
+                    fail(errors, f"routing tests: {name} has no '{label}：' list")
+                elif entries < 3:
+                    fail(errors, f"routing tests: {name} '{label}' has {entries} entries, expected at least 3")
+    except OSError as exc:
+        fail(errors, f"routing tests cannot be checked ({exc})")
 
     try:
         changelog = CHANGELOG.read_text(encoding="utf-8")

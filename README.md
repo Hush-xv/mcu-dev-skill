@@ -94,15 +94,19 @@ docs/
 
 24 个固定验收样例（A1~A24）覆盖除纯分析外的四种任务模式与识别边界——模糊症状、只评审、小改动免阶段产出、查表修法先取证、症状分流与反汇编实证、缺手册两档降级、缺烧录器、Keil/ESP-IDF/Zephyr/PIO 识别、烧录确认边界、C 质量评审路由、总线症状路由。详见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
 
+description 层另有一份人工执行的路由触发测试 [docs/routing-tests.md](docs/routing-tests.md)：每个 skill 一组「应触发 / 不应触发」的用户原话，用来确认常驻上下文里的 description 不误加载、不漏加载；它不替代 A1~A24。
+
 ## 🛠️ 仓库维护校验
 
-修改 skill、插件清单或验收样例后，可用 Python 3.10+ 标准库检查 frontmatter、内部引用、插件路径、README 技能目录、README 验收编号范围与条数、本地链接和 CHANGELOG 版本一致性：
+修改 skill、插件清单或验收样例后，可用 Python 3.10+ 标准库检查 frontmatter、内部引用、插件路径、README 技能目录、README 验收编号范围与条数、路由触发测试的章节与条数、本地链接和 CHANGELOG 版本一致性：
 
 ```sh
 python scripts/validate_repo.py
 ```
 
-该脚本只校验仓库结构与文档一致性，不替代插件安装和 A1–A24 行为验收。
+该脚本只校验仓库结构与文档一致性，不替代插件安装、A1–A24 行为验收与路由触发测试的人工执行。
+
+新增或修改 skill 的流程、口径单一来源与版本策略见 [CONTRIBUTING.md](CONTRIBUTING.md)；新清单从 [templates/skill-template/SKILL.md](templates/skill-template/SKILL.md) 起手。
 
 ## 🤝 致谢
 
