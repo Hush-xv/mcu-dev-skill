@@ -16,6 +16,7 @@ PLUGIN_MANIFEST = PLUGIN_DIR / ".zcode-plugin" / "plugin.json"
 MARKETPLACE = ROOT / "marketplace.json"
 README = ROOT / "README.md"
 ACCEPTANCE = ROOT / "docs" / "acceptance-examples.md"
+CHANGELOG = ROOT / "CHANGELOG.md"
 
 
 def fail(errors: list[str], message: str) -> None:
@@ -69,7 +70,7 @@ def validate_local_markdown_links(path: Path, errors: list[str]) -> None:
 
 def main() -> int:
     errors: list[str] = []
-    plugin: dict[str, object] = {}
+    plugin: dict[str, object] | None = None
     skill_files = sorted(SKILLS_DIR.glob("*/SKILL.md"))
     if not skill_files:
         fail(errors, "no skills found under mcu-dev-skill/skills")
@@ -104,11 +105,12 @@ def main() -> int:
         for entry in entries:
             if not (ROOT / entry.get("source", "")).is_dir():
                 fail(errors, f"marketplace source does not exist: {entry.get('source')}")
-            if entry.get("version") != plugin.get("version"):
+            if plugin is not None and entry.get("version") != plugin.get("version"):
                 fail(errors, "marketplace and plugin manifest versions differ")
     except (OSError, json.JSONDecodeError, AttributeError, TypeError) as exc:
         fail(errors, f"marketplace entry cannot be checked ({exc})")
 
+    readme = ""
     try:
         readme = README.read_text(encoding="utf-8")
         listed = set(re.findall(r"^\| `([a-z0-9-]+)` \|", readme, flags=re.MULTILINE))
@@ -117,6 +119,7 @@ def main() -> int:
     except OSError as exc:
         fail(errors, f"README cannot be checked ({exc})")
 
+    ids: list[int] = []
     try:
         acceptance = ACCEPTANCE.read_text(encoding="utf-8")
         ids = [int(value) for value in re.findall(r"^## A(\d+)\b", acceptance, flags=re.MULTILINE)]
@@ -126,6 +129,26 @@ def main() -> int:
             fail(errors, "acceptance example IDs must be contiguous starting at A1")
     except OSError as exc:
         fail(errors, f"acceptance examples cannot be checked ({exc})")
+
+    if ids and readme:
+        ranges = {int(value) for value in re.findall(r"A1\s*[~–—-]\s*A(\d+)", readme)}
+        if ranges and max(ids) not in ranges:
+            fail(errors, f"README acceptance range does not cover A{max(ids)} (README states {sorted(ranges)})")
+        count = re.search(r"(\d+)\s*个固定验收样例", readme)
+        if count and int(count.group(1)) != len(ids):
+            fail(errors, f"README states {count.group(1)} acceptance examples, found {len(ids)}")
+
+    try:
+        changelog = CHANGELOG.read_text(encoding="utf-8")
+        released = re.search(r"^## (?:\[|v)?(\d+\.\d+\.\d+)", changelog, flags=re.MULTILINE)
+        if plugin is None:
+            fail(errors, "CHANGELOG version cannot be checked (plugin manifest invalid)")
+        elif not released:
+            fail(errors, "CHANGELOG has no released version heading")
+        elif released.group(1) != plugin.get("version"):
+            fail(errors, "CHANGELOG latest released version differs from plugin manifest")
+    except OSError as exc:
+        fail(errors, f"CHANGELOG cannot be checked ({exc})")
 
     known_names = skill_names
     for path in sorted(ROOT.rglob("*.md")):

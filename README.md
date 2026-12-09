@@ -46,8 +46,8 @@
 
 | 技能 | 职责 |
 |---|---|
-| `embedded-workflow` | 主工作流：任务模式路由、五阶段流水线、`docs/` 手册目录约定、工具链矩阵、三道构建门禁 |
-| `review-embedded-c` | 架构无关的嵌入式 C 质量检查：边界、整数、生命周期、错误处理、并发与工具证据 |
+| `embedded-workflow` | 主工作流：任务模式路由、五阶段流水线、`docs/` 手册目录约定、工具链矩阵（按需参考文件）、三道构建门禁 |
+| `review-embedded-c` | 架构无关的嵌入式 C 质量检查：边界、整数、生命周期、错误处理、并发与工具证据，外加低功耗、固件升级/分区与外设总线时序三类系统级清单 |
 | `review-arm-cortex-m` | ARM 评审清单 + 症状→常见原因→验证与修法表（STM32/GD32/nRF/RP2040） |
 | `review-riscv` | RISC-V 评审清单 + 症状表（CH32V003/V203/V307、GD32V、ESP32-C 系及通用 RV32 裸机） |
 | `review-mcs51` | 8051 评审清单 + 症状表（STC8H/STC15/STC89/N76E003 等，复位默认按子系列区分） |
@@ -88,17 +88,17 @@ docs/
 
 ## ✅ 行为验收
 
-23 个固定验收样例（A1~A23）覆盖全部任务模式与识别边界——模糊症状、只评审、小改动免阶段产出、查表修法先取证、症状分流与反汇编实证、缺手册两档降级、缺烧录器、Keil/ESP-IDF/Zephyr/PIO 识别、烧录确认边界、C 质量评审路由。详见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
+24 个固定验收样例（A1~A24）覆盖除纯分析外的四种任务模式与识别边界——模糊症状、只评审、小改动免阶段产出、查表修法先取证、症状分流与反汇编实证、缺手册两档降级、缺烧录器、Keil/ESP-IDF/Zephyr/PIO 识别、烧录确认边界、C 质量评审路由、总线症状路由。详见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
 
 ## 🛠️ 仓库维护校验
 
-修改 skill、插件清单或验收样例后，可用 Python 3.10+ 标准库检查 frontmatter、内部引用、插件路径、README 技能目录和验收编号：
+修改 skill、插件清单或验收样例后，可用 Python 3.10+ 标准库检查 frontmatter、内部引用、插件路径、README 技能目录、README 验收编号范围与条数、本地链接和 CHANGELOG 版本一致性：
 
 ```sh
 python scripts/validate_repo.py
 ```
 
-该脚本只校验仓库结构与文档一致性，不替代插件安装和 A1–A19 行为验收。
+该脚本只校验仓库结构与文档一致性，不替代插件安装和 A1–A24 行为验收。
 
 ## 🤝 致谢
 

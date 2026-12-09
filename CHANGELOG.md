@@ -8,6 +8,22 @@
 - embedded-workflow 排障路由按症状分流（平台强相关先查架构清单，软件逻辑/竞态/状态漂移直接先加载 `review-embedded-c`）；手册缺失降级策略按工程有无既有 SDK 头文件/驱动参照分两档；评审规范与验证状态新增反汇编实证（`.o`/`.elf` + `objdump`）
 - review-riscv 新增第 9 节「通用 RV32 裸机」（自定义本地中断、`csrrci` 保存/按原 MIE 恢复并带 `"memory"` clobber、M 扩展与软件例程、`AT(...)` 手动 LMA 溢出核对），症状表扩至 Top 13
 - review-embedded-c §4 补充共用外设寄存器 RMW 临界区与增量状态重算/校准条目，§5 补充反汇编核对指令顺序条目；配套更新 README、验收样例 A3 并新增 A22~A23
+- README 验收编号与任务模式覆盖表述校正（A1–A23；纯分析无专属样例，覆盖的是其余四种任务模式）；验收样例 A21 判定措辞去歧义（"未先查表就改代码"）
+- embedded-workflow 阶段 3 新增版本控制写操作边界（不擅自 commit/push、不改 `.gitignore`、不切分支）
+- 评审规范与 review-embedded-c §5 要求反汇编前确认产物时间戳晚于被评审源码，过期产物的结论降级为"产物可能过期"；review-embedded-c description 补充触发词以利自动路由
+- validate_repo.py 修正 plugin manifest 解析失败时的误导报错，并新增 CHANGELOG 最新已发布版本与 manifest 版本一致性校验
+- 阶段 1 查档改为先 Glob 再按板名/型号匹配后通读，不匹配的档案只记标题（多板项目不再把全部档案灌进上下文）；补充扫描范围上限——只读判定所需文件，不遍历全量源码树
+- 阶段 5 新增资源预算核对（map/size 输出的 Flash、RAM 余量与最坏栈深度；优化档位与 `--gc-sections`、调试宏去留是否与工程声明一致），明确不擅自更改优化等级
+- review-embedded-c 新增第 6~8 节：低功耗与电源管理、固件升级/Bootloader/分区、外设总线时序（I2C 锁死恢复、SPI 模式与片选时序、UART/RS485 误差与方向切换、CAN 位时序与采样点），description 同步补触发词
+- 三份架构清单补平台侧低功耗条目（模式名与唤醒寄存器一律指向该型号手册，不跨系列套用）；阶段 4 路由规则新增低功耗/升级分区/总线时序先加载 review-embedded-c 对应章节
+- board-profile 第 6 块「配方」要求注明出处仓库/SDK 版本或 commit 与抄录日期，出处版本变化后降级为「参考」
+- 新增验收样例 A24（总线症状路由与清单加载顺序，只测路由不测节内容）；.gitignore 补 `__pycache__/`
+- 上下文效率：阶段 2 精读粒度由「按 15~20 页精读目标章节」收窄为「按页码区间一次取 3~8 页，够回答当前决策即停」，并要求同一章节一次任务内只精读一次、摘录后不保留原始 PDF 文本；工具链与烧录矩阵、手册下载渠道、缺手册降级策略、未覆盖架构外置到 `embedded-workflow/references/toolchain-matrix.md`（SKILL.md 只留指针，链接受校验脚本守护）；`embedded-workflow` description 收窄到芯片/外设/构建烧录/板级排障类；反汇编范围限定为 `--disassemble=<symbol>` 或地址区间，禁止 dump 整个 `.elf`
+- 口径去重：铁律 2 的降级策略指向 `references/toolchain-matrix.md`；board-profile 查档措辞与阶段 1 对齐（匹配后通读）；Environment Profile 按任务模式只填相关字段，不生成空表；README 校验脚本说明补上新增检查项
+- 严重度定义与最小 diff 口径只保留在 `embedded-workflow` 阶段 4 一处：`review-embedded-c` 报告格式不再重述 Critical/High/Medium；三份架构清单首段与 description 改为指向该 skill 的指针
+- validate_repo.py 新增 README 验收编号范围与条数校验（README 写 `A1–A19` 或条数与 `docs/acceptance-examples.md` 不符会报错）
+- `embedded-workflow` description 负向范围限定为「非固件工程」：固件工程内的代码修改仍走本流程（阶段 3 写纪律、门禁与版本控制边界不被跳过），只有语言层检查交 `review-embedded-c`——与阶段 4 路由规则和 review-embedded-c「修改请求遵循项目工作流」的口径对齐
+- 阶段 5 资源预算补一句：所用工具链的 map/size 不含最坏栈深度时，按对应架构清单的栈与调用链相关条目核对并标注为估算（不写具体工具链机制，避免未经手册核实的断言）
 
 ## 0.6.0 — 2026-11-30
 
