@@ -12,6 +12,7 @@
 - embedded-workflow 阶段 3 新增版本控制写操作边界（不擅自 commit/push、不改 `.gitignore`、不切分支）
 - 评审规范与 review-embedded-c §5 要求反汇编前确认产物时间戳晚于被评审源码，过期产物的结论降级为"产物可能过期"；review-embedded-c description 补充触发词以利自动路由
 - validate_repo.py 修正 plugin manifest 解析失败时的误导报错，并新增 CHANGELOG 最新已发布版本与 manifest 版本一致性校验
+- README 定位改为 agent 通用（基于 SKILL.md 规范，去除 ZCode 专属框架表述）；安装章节按宿主分列，其它支持 SKILL.md 的 agent 以拷贝技能目录方式安装
 - 阶段 1 查档改为先 Glob 再按板名/型号匹配后通读，不匹配的档案只记标题（多板项目不再把全部档案灌进上下文）；补充扫描范围上限——只读判定所需文件，不遍历全量源码树
 - 阶段 5 新增资源预算核对（map/size 输出的 Flash、RAM 余量与最坏栈深度；优化档位与 `--gc-sections`、调试宏去留是否与工程声明一致），明确不擅自更改优化等级
 - review-embedded-c 新增第 6~8 节：低功耗与电源管理、固件升级/Bootloader/分区、外设总线时序（I2C 锁死恢复、SPI 模式与片选时序、UART/RS485 误差与方向切换、CAN 位时序与采样点），description 同步补触发词

@@ -5,14 +5,14 @@
 </div>
 
 <p align="center"><b>通用 MCU 固件开发技能包 —— 让 AI 像资深固件工程师一样工作</b></p>
-<p align="center"><i>Doc-driven five-phase firmware workflow skills for ZCode: environment analysis → datasheet research → coding → hardware review → build gates.</i></p>
+<p align="center"><i>Doc-driven five-phase firmware workflow skills for AI coding agents (SKILL.md): environment analysis → datasheet research → coding → hardware review → build gates.</i></p>
 
 <p align="center">
   <a href="https://github.com/Hush-xv/mcu-dev-skill/releases"><img alt="Release" src="https://img.shields.io/github/v/tag/Hush-xv/mcu-dev-skill?style=flat-square&label=release" /></a>
   <a href="https://github.com/Hush-xv/mcu-dev-skill/actions/workflows/validate.yml"><img alt="Validate" src="https://img.shields.io/github/actions/workflow/status/Hush-xv/mcu-dev-skill/validate.yml?style=flat-square&label=validate" /></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/Hush-xv/mcu-dev-skill?style=flat-square" /></a>
   <a href="#包含的技能"><img alt="Skills" src="https://img.shields.io/badge/skills-6-blue?style=flat-square" /></a>
-  <a href="#安装"><img alt="Platform" src="https://img.shields.io/badge/ZCode-%E6%A1%8C%E9%9D%A2%E7%AB%AF-blueviolet?style=flat-square" /></a>
+  <a href="#安装"><img alt="Platform" src="https://img.shields.io/badge/SKILL.md-%E9%80%9A%E7%94%A8-blueviolet?style=flat-square" /></a>
 </p>
 <p align="center">
   <a href="#覆盖范围与兼容性"><img alt="ARM Cortex-M" src="https://img.shields.io/badge/ARM_Cortex_M-supported-blue.svg" /></a>
@@ -27,7 +27,7 @@
 
 ## 📖 这是什么？
 
-**mcu-dev-skill** 是一套 ZCode 插件，把资深固件工程师的工作纪律沉淀为 AI 可执行的工作流：**环境分析 → 手册精读 → 编码 → 硬件评审 → 构建门禁**，五种任务模式（纯分析 / 只评审 / 小改动 / 代码修复 / 实际烧录）按需启用阶段，门禁只拦该拦的事。
+**mcu-dev-skill** 是一套基于 SKILL.md 规范、agent 通用的 AI 技能包，把资深固件工程师的工作纪律沉淀为 AI 可执行的工作流：**环境分析 → 手册精读 → 编码 → 硬件评审 → 构建门禁**，五种任务模式（纯分析 / 只评审 / 小改动 / 代码修复 / 实际烧录）按需启用阶段，门禁只拦该拦的事。
 
 它的核心思想是**文档驱动**：寄存器值、引脚复用、电气参数一律以你提供的芯片手册为准，每条摘录带页码可追溯；手册里找不到的明说找不到——绝不猜。成功 bring-up 的板子用 `board-profile` 沉淀为板级档案，越用越准。
 
@@ -53,9 +53,11 @@
 | `review-mcs51` | 8051 评审清单 + 症状表（STC8H/STC15/STC89/N76E003 等，复位默认按子系列区分） |
 | `board-profile` | 板级档案：为自己的板子沉淀事实表、防错规则、排障表、烧录恢复梯 |
 
-命令：`/mcu-pipeline <目标描述>` 一键跑全流程（自动按任务模式裁剪阶段）。
+命令：ZCode 插件用户可用 `/mcu-pipeline <目标描述>` 一键跑全流程（自动按任务模式裁剪阶段）；其它 agent 直接描述固件任务，技能按关键词自动触发。
 
-## 🚀 安装（ZCode）
+## 🚀 安装
+
+**ZCode**（插件市场，含 `/mcu-pipeline` 命令）：
 
 1. **插件市场 → 添加 → 添加插件市场**，粘贴本仓库目录（clone 后的本地路径），或直接填 `Hush-xv/mcu-dev-skill`（GitHub 源）
 2. **个人 → MCU Dev Skill（通用MCU开发技能）→ 安装**
@@ -63,11 +65,13 @@
 
 > 注：部分网络环境下 GitHub 市场源刷新会超时，推荐 clone 到本地后以**本地目录源**添加。
 
+**其它支持 SKILL.md 的 agent**：把 `mcu-dev-skill/skills/` 下的各技能目录拷贝到对应 agent 的技能目录即可；`marketplace.json` 与 `.zcode-plugin/` 是 ZCode 市场分发专用包装，其它 agent 不需要。
+
 ## 覆盖范围与兼容性
 
 - **架构覆盖**：ARM Cortex-M（STM32/GD32/nRF/RP2040 等）、RISC-V（WCH CH32V、GD32V、ESP32-C 系及通用 RV32 裸机）、8051（STC/N76/AT89）。AVR/MSP430/PIC/STM8 等平台可使用通用流程 + `review-embedded-c`，但无专项评审清单。
-- **客户端兼容**：ZCode 桌面端（本地目录市场源与 GitHub 市场源）。插件全部为 Markdown/JSON，无运行时依赖，插件运行本身不需要 Node/Python。
-- **安装验证状态**：**尚未在任何环境完成实际安装验证**；本地目录源与 GitHub 源的完整安装流程均待实测（欢迎反馈）。行为验收样例见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
+- **宿主兼容**：任何支持 SKILL.md 规范的编码代理。技能全部为 Markdown/JSON，无运行时依赖，加载与运行本身不需要 Node/Python。
+- **安装验证状态**：**尚未在任何环境完成实际安装验证**；ZCode 的本地目录源与 GitHub 源安装流程、其它 agent 的技能目录拷贝均待实测（欢迎反馈）。行为验收样例见 [docs/acceptance-examples.md](docs/acceptance-examples.md)。
 
 ## 🧭 文档驱动用法
 
